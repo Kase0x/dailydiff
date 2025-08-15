@@ -1,0 +1,17 @@
+version: '3.7'
+
+services:
+  dailydiff-test:
+    container_name: dailydiff-test
+    image: dailydiff_docker:1.1
+    restart: always
+    volumes:
+     - ./testapp:/app:rw
+    networks:
+      mesh_net:
+        ipv4_address: 172.17.17.46
+
+networks:
+  mesh_net:
+    name: mesh_net
+    external: true

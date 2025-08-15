@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% set active_page = "faq" %}
+{% block title %}Nezus - FAQ{% endblock%}
+
+{% block content %}
+<style>
+    /* .left {text-align: left !important;} */
+    table{width: fit-content;}
+    table,th,td{
+        
+        text-align: center;
+       border-width: 1px;
+       border:1px solid gray}
+       th,td{padding:5px}
+   
+</style>
+<div class="my-3 p-3 bg-body rounded shadow-sm">
+    <h6 class="border-bottom pb-2 mb-0">FAQ</h6>
+    <div class="d-flex text-body-secondary pt-3">
+        <p>To set default settings the URL query string will need to be saved as a bookmark. <br>
+            The Query string is everything after the first question mark.<br>
+            Query strings are presented in a <code>variable=value</code> combination with an ampersand "<code>&</code>" seperating each combination.<br>
+            <strong>ALL</strong> variables can be placed together.<br>
+             I recommend only adding <code>username</code>, <code>start</code>, <code>stop</code>, and <code>diffCheck</code> since <code>startDate</code> and <code>endDate</code> are defaulted to the previous (Non-weekend) day.<br>
+             Full working example: <br>
+            <code>https://form.nezus.net/?username=Ernesto&start=06:00&stop=17:00&diffCheck=off</code></p>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-center">
+    <table>
+        <tr>
+            <th>Variable</th>
+            <th>Values<br>Description</th>
+            <th>Example</th>
+    
+    </tr>
+    <tr>
+        <td><code>Username</code></td>
+        <td>Name of current employees:<br>
+            <code>Ronny,Nathan,Jeff,Ernesto,Jason</code></td>
+        <td><code>https://form.nezus.net/?username=Ronny</code></td>
+    </tr>
+    <tr>
+        <td><code>Start</code></td>
+        <td>Start of work day in military time<br><code>00:00</code> through <code>23:59</code></td>
+        <td><code>https://form.nezus.net/?username=Ronny&start=07:00</code></td>
+    </tr>
+    <tr>
+        <td><code>Stop</code></td>
+        <td>End of work day in military time<br><code>00:00</code> through <code>23:59</code></td>
+        <td><code>https://form.nezus.net/?username=Ronny&start=07:00&stop=18:00</code></td>
+    </tr>
+    <tr>
+        <td><code>diffCheck</code></td>
+        <td>Values are:<br><code>on</code> (for Dispatch) and <code>off</code> (for Differential)</td>
+        <td><code>https://form.nezus.net/?username=Ronny&diffCheck=off</code></td>
+    </tr>
+    <tr>
+        <td><code>startDate</code></td>
+        <td>Any daytime entry from the current day to any day in the past.<br>
+            Must be in <strong>YYYY-MM-DD</strong> format:<br>
+            Cannot be a date after <code>stopDate</code>.<br>
+            <code>2024-03-15</code></td>
+        <td><code>https://form.nezus.net/?username=Ronny&startDate=2024-03-15</code></td>
+    </tr>
+    <tr>
+        <td><code>stopDate</code></td>
+        <td>Any daytime entry from the current day to any day in the past.<br>
+            Must be in <strong>YYYY-MM-DD</strong> format:<br>
+            Cannot be a date before <code>startDate</code>.<br>
+            <code>2024-03-15</code></td>
+        <td><code>https://form.nezus.net/?username=Ronny&stopDate=2024-03-15</code></td>
+    </tr>
+    </table> </div>
+</div>
+<!-- <p>{{webTxt}} </p> -->
+
+{% endblock %}
+
+
+{% block extracontent %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category,msg in messages %}
+        <div class="alert {{category}} fixed-top" role="alert">
+            {% for line in msg %}
+            {{line}}<br>
+            {% endfor %}
+        </div>
+
+
+    {% endfor %}
+{% endif %}
+{% endwith%}
+
+
+{% endblock %}

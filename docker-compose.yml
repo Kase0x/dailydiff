@@ -1,0 +1,21 @@
+##Build docker image: 
+#docker image build -t dailydiff_docker:1.1 . --network host
+##Compose this docker file
+#docker-compose up -d
+version: '3.7'
+
+services:
+  dailydiff:
+    container_name: dailydiff
+    image: dailydiff_docker:1.1
+    restart: always
+    volumes:
+     - ./app:/app:rw
+    networks:
+      mesh_net:
+        ipv4_address: 172.17.17.39
+
+networks:
+  mesh_net:
+    name: mesh_net
+    external: true
