@@ -1,6 +1,8 @@
 # Daily Differential Time Tracker
 
 A Flask-based web application for automating daily time entries in ConnectWise PSA. This application helps manage daily differential and dispatch time tracking with automated submission capabilities.
+In all honestly, I just got lazy of doing math and adding a time entry every day. 
+I think the amount of time I've saved from this project vs the time it took to write it up has about broken even by now... So I got that going for me too. 
 
 ## Features
 
